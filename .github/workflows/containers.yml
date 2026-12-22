@@ -18,7 +18,7 @@ on:
 
 jobs:
   metadata:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
     - name: Show metadata
       run: |
@@ -34,7 +34,7 @@ jobs:
         set
 
   build-push-containers:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # If the testing workflow has a success, then we build to :latest
     # Or if we are in a tagged release scenario.
     if: ${{ github.event.workflow_run.conclusion == 'success' }} || ${{ github.event.release.tag_name }} != ''
