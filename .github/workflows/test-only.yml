@@ -5,7 +5,7 @@ on: [push, pull_request]
 
 jobs:
   lint-code:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
       - name: Lint with Ruff
@@ -21,7 +21,7 @@ jobs:
           python3 -c "from openapi_spec_validator import validate_spec; import yaml; validate_spec(yaml.safe_load(open('docs/api-spec.yaml')))"
 
   lint-translations:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
       - name: Check .po files with msgfmt
@@ -54,7 +54,7 @@ jobs:
           fi
 
   lint-template-i18n:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v6
       - name: Check for fragmented gettext calls in templates
